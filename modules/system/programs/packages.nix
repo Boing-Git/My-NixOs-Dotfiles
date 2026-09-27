@@ -29,6 +29,7 @@ nixpkgs.overlays = [
       (pythonFinal: pythonPrev: {
         inline-snapshot = pythonPrev.inline-snapshot.overrideAttrs (_: {
           doCheck = false;
+          doInstallCheck = false;
         });
       })
     ];
