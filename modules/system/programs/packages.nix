@@ -99,6 +99,8 @@ nixpkgs.overlays = [
     openssl
     cava
     vesktop
+    git-lfs
+    unityhub
 
     ddcutil
     brightnessctl
