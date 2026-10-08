@@ -33,4 +33,9 @@
     "net.core.netdev_budget" = 600;
     "net.core.netdev_budget_usecs" = 8000;
   };
+
+  swapDevices = [{
+    device = "/var/lib/swapfile";
+    size = 16 * 1024;
+  }];
 }
