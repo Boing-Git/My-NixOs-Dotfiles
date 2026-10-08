@@ -34,6 +34,11 @@
     "net.core.netdev_budget_usecs" = 8000;
   };
 
+  # Limit tmpfs sizes to free up perceived RAM
+  boot.devShmSize = "4G";
+  boot.runSize = "4G";
+  security.wrapperDirSize = "2G";
+
   swapDevices = [{
     device = "/var/lib/swapfile";
     size = 16 * 1024;
