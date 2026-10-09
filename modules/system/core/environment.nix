@@ -28,7 +28,7 @@
     LIBVA_DRIVER_NAME = "nvidia";
     PROTON_ENABLE_NVAPI = "1";
     DXVK_NVAPI_ALLOW_OTHER_PROG = "1";
-    VKD3D_CONFIG = "dxr11,dxr";
+    VKD3D_CONFIG = "no_upload_hvv,no_dxr";
   };
   
   services.udev.extraRules = ''
