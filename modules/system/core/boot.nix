@@ -8,6 +8,8 @@
     "nvidia-drm.modeset=1"
     "nvidia-drm.fbdev=1"
     "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+    "nvidia.NVreg_EnableGpuFirmware=0"
+    "split_lock_detect=off"
     "pcie_aspm=off"
   ];
   boot.extraModprobeConfig = ''
