@@ -1,4 +1,7 @@
 { config, pkgs, lib, inputs, ... }:
+let
+  hyprglass = pkgs.callPackage ./hyp333rglass.nix { };
+in
 {
   home.username = "boing";
   home.homeDirectory = "/home/boing";
@@ -84,6 +87,7 @@
     inotify-tools
     ncdu
     gsettings-desktop-schemas
+    hyprglass
   ];
 
   home.sessionVariables = {
