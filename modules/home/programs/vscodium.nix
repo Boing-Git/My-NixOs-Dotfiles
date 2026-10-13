@@ -27,7 +27,6 @@
         delgan.qml-format
         sumneko.lua
         naumovs.color-highlight
-        haikalllp.matugen-theme
         anthropic.claude-code
       ];
 
@@ -122,6 +121,13 @@
       ];
 
       userSettings = {
+        # Matugen's live Material You palette, layered on top of the Rosé Pine base theme below.
+        # We don't use the "Matugen" theme extension itself (haikalllp.matugen-theme, removed
+        # above): it works by having an external tool overwrite a JSON file inside its own
+        # install directory, but home-manager installs extensions read-only from the Nix store,
+        # so that file can never actually be updated. colorCustomizations.import has no such
+        # problem — it just reads a plain file from an ordinary writable path, which
+        # color-schemes/set-theme.sh keeps symlinked to the active matugen scheme.
         "workbench.colorCustomizations" = {
           "import" = "${config.xdg.configHome}/vscodium/colors.json";
         };
@@ -156,7 +162,7 @@
 
         "editor.fontSize" = 16;
 
-        "workbench.colorTheme" = "Matugen";
+        "workbench.colorTheme" = "Rosé Pine";
 
         # Disabled since standard Rubik does not feature programming ligatures
         "editor.fontLigatures" = false;
