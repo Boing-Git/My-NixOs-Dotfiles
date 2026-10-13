@@ -162,7 +162,7 @@
 
         "editor.fontSize" = 16;
 
-        "workbench.colorTheme" = "Rosé Pine";
+        "workbench.colorTheme" = "Matugen Bordered";
 
         # Disabled since standard Rubik does not feature programming ligatures
         "editor.fontLigatures" = false;
