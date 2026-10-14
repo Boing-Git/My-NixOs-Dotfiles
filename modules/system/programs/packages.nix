@@ -77,7 +77,6 @@ nixpkgs.overlays = [
     lua
     awww
     loupe
-    upscayl
     grim
     playerctl
     satty
@@ -99,6 +98,7 @@ nixpkgs.overlays = [
     openssl
     cava
     vesktop
+    kicad
 
     ddcutil
     brightnessctl
