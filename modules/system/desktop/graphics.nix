@@ -61,7 +61,9 @@
     powerManagement.enable = true;
     open = false;
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.latest;
+    # A/B test: was `.latest` (615.71.09) — pinned to `.production` (595.104.02) to rule out
+    # a driver-branch bug after quickshell crashes kept recurring on .latest at both 8-bit and 10-bit.
+    package = config.boot.kernelPackages.nvidiaPackages.production;
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];
