@@ -68,6 +68,28 @@
 
   services.xserver.videoDrivers = [ "nvidia" ];
 
+  # Mitigation for Xid 79 ("GPU has fallen off the bus"): cap power and boost clock
+  # to cut the 3080 Ti's transient power spikes. Remove this unit to revert.
+  hardware.nvidia.nvidiaPersistenced = true;
+  systemd.services.nvidia-power-cap = {
+    description = "Cap NVIDIA GPU power limit and graphics clocks";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "nvidia-persistenced.service" ];
+    requires = [ "nvidia-persistenced.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = [
+        "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 280"
+        "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -lgc 210,1755"
+      ];
+      ExecStop = [
+        "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 350"
+        "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -rgc"
+      ];
+    };
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
