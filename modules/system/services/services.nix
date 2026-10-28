@@ -33,4 +33,7 @@
     };
 
     services.auto-cpufreq.enable = true;
+    services.udev.extraRules = ''
+     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="e117", ATTRS{idProduct}=="6162", MODE="0660", TAG+="uaccess"
+   '';
 }
