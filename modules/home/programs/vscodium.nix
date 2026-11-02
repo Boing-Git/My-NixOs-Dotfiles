@@ -73,51 +73,6 @@
           command = "workbench.action.nextEditor";
           when = "editorTextFocus && vim.active && vim.mode == 'Normal'";
         }
-        {
-          key = "n";
-          command = "list.focusDown";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView'";
-        }
-        {
-          key = "e";
-          command = "list.focusUp";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView'";
-        }
-        {
-          key = "m";
-          command = "list.collapse";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView'";
-        }
-        {
-          key = "i";
-          command = "list.select";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView'";
-        }
-        {
-          key = "a";
-          command = "explorer.newFile";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView' && !inputFocus";
-        }
-        {
-          key = "shift+a";
-          command = "explorer.newFolder";
-          when = "filesToExplore && focusedView == 'workbench.explorer.fileView' && !inputFocus";
-        }
-        {
-          key = "a";
-          command = "explorer.newFile";
-          when = "explorerViewletFocus && !inputFocus";
-        }
-        {
-          key = "shift+a";
-          command = "explorer.newFolder";
-          when = "explorerViewletFocus && !inputFocus";
-        }
-        {
-          key = "ctrl+shift+q";
-          command = "workbench.action.closeActiveEditor";
-          when = "editorTextFocus";
-        }
       ];
 
       userSettings = {

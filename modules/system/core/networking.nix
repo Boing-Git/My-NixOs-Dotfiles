@@ -7,6 +7,10 @@
   networking.networkmanager.wifi.powersave = false;
   networking.networkmanager.wifi.macAddress = "preserve";
   hardware.enableRedistributableFirmware = true;
+  hardware.wirelessRegulatoryDatabase = true;
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom="IN"
+  '';
 
   networking.networkmanager.settings = {
     device = {
