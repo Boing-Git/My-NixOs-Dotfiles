@@ -47,7 +47,6 @@ nixpkgs.overlays = [
     wezterm
     nerd-fonts.space-mono
     (papirus-icon-theme.override { color = "brown"; })
-    nautilus
     file-roller
     libheif
     libde265
@@ -125,5 +124,6 @@ nixpkgs.overlays = [
 
     inputs.hexecute.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.loaf.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

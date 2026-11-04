@@ -32,6 +32,8 @@
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
 
     maccel.url = "github:Gnarus-G/maccel";
+
+    loaf.url = "github:m-uvex/loaf-fm";
   
     omniformis.url = "path:/home/boing/Dotfiles";
   };
