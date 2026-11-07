@@ -47,6 +47,7 @@ nixpkgs.overlays = [
     wezterm
     foot
     xdg-terminal-exec
+    nautilus
     nerd-fonts.space-mono
     (papirus-icon-theme.override { color = "brown"; })
     file-roller
