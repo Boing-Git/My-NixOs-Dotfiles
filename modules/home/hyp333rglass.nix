@@ -8,16 +8,15 @@
 }:
 hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
   pluginName = "hyprglass";
-  version = "0.10.0";
+  version = "0.10.0-hyprland-0.57";
 
-  # v0.6.4 doesn't build against Hyprland 0.56.x (internal API/ABI moved on, e.g. CCompositor's
-  # window list and CMonitor's namespace). v0.10.0 is the release upstream pinned to Hyprland
-  # 0.56.2 specifically (see hyprnux/hyprglass "hyprland-0.56" branch).
+  # Hyprland plugins must match the compositor's internal API/ABI. This is the tip of upstream's
+  # "hyprland-0.57" branch (hyprnux/hyprglass), pinned for Hyprland 0.57.x. v0.10.0 targeted 0.56.2.
   src = fetchFromGitHub {
     owner = "hyprnux";
     repo = "hyprglass";
-    rev = "v0.10.0";
-    hash = "sha256-60nDpYUgPXue7iSWHb05goz95j0cNmBYAyhlpviu7K4=";
+    rev = "dc00c628623e5e504b363e26dd489ee766d2fa12";
+    hash = "sha256-z1ICVfSHI+6MqG0eybXXGCtetwAaPj5yeRbJEzZCxGo=";
   };
 
   nativeBuildInputs = [ pkg-config wayland-scanner ];

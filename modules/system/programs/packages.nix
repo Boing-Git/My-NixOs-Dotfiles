@@ -45,6 +45,8 @@ nixpkgs.overlays = [
     lazygit
     vscodium
     wezterm
+    foot
+    xdg-terminal-exec
     nerd-fonts.space-mono
     (papirus-icon-theme.override { color = "brown"; })
     file-roller

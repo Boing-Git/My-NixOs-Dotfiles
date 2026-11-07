@@ -56,6 +56,7 @@ in
   };
 
   xdg.configFile = {
+    "xdg-terminals.list".text = "foot.desktop\n";
     "hypr/.luarc.json".enable = false;
     "hypr/hyprland.lua".enable = false;
   };

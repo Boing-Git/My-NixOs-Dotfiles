@@ -1,6 +1,23 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
+  # maccel's flake doesn't pass kernelModuleMakeFlags, so its .ko gets no kmodigest
+  # certificate and nixpkgs' kernel modules aggregation fails on kernel >= 7.3.
+  system.modulesTree = lib.mkForce (
+    [ (lib.getOutput "modules" config.boot.kernelPackages.kernel) ]
+    ++ map (
+      m:
+      if (m.pname or "") == "maccel-dkms" then
+        m.overrideAttrs (old: {
+          postFixup = ''
+            ${lib.getExe pkgs.kmodigest} $out/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/kernel/drivers/usb/maccel.ko
+          '';
+        })
+      else
+        m
+    ) config.boot.extraModulePackages
+  );
+
   hardware.maccel = {
     enable = true;
     enableCli = true; # Enables command-line tool for runtime parameter adjustment
