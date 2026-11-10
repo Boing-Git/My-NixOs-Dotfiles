@@ -25,8 +25,8 @@
 
   networking.firewall = {
     enable = true;
-    # Open ports for Sunshine / Moonlight
-    allowedTCPPorts = [ 47984 47989 47990 48010 4242];
+    # Open ports for Sunshine / Moonlight, plus 8000 for the aMAZEd game server (serve.py)
+    allowedTCPPorts = [ 8000 ];
     allowedUDPPorts = [ 47998 47999 48000 48002 48010 ];
     allowedUDPPortRanges = [ { from = 48100; to = 48110; } ];
   };
