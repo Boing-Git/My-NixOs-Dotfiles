@@ -93,7 +93,9 @@ in
 
   home.sessionVariables = {
     EDITOR = "codium";
-    QML_IMPORT_PATH = "/nix/store/h0agc7jqz21v9ci1yzd74390p58vfvh2-quickshell-0.3.0/lib/qt-6/qml:/nix/store/0x7jcnb8rls5v0jrl17ji5zj3w99wbp2-qtdeclarative-6.11.0/lib/qt-6/qml";
+    # from the packages, so it follows their updates: fixed store paths went stale (Quickshell
+    # 0.3.0 / Qt 6.11 under a Qt 6.12 Quickshell) and broke QtQuick.Controls in the old shell
+    QML_IMPORT_PATH = "${pkgs.quickshell}/lib/qt-6/qml:${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml";
   };
 
   xresources.properties = {

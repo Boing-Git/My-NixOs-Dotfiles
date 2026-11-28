@@ -15,6 +15,11 @@
     max-jobs = "auto";
     http-connections = 50;
     auto-optimise-store = true;
+
+    # NixOS's CUDA cache: ollama-cuda (the assistant's local AI) comes ready-built from it
+    # instead of compiling CUDA for hours
+    extra-substituters = [ "https://cache.nixos-cuda.org" ];
+    extra-trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
   };
 
   nixpkgs.config.allowUnfree = true;

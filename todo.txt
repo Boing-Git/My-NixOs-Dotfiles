@@ -1,0 +1,2 @@
+task 1: can you make it possible to move my cursor and also click right click and scroll all with my keyboard use arrow keys and use modifiers 
+task 2: can you remove apps i haven't used in a while and i know this is not possible but find a way 

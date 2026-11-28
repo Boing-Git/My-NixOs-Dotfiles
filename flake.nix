@@ -48,6 +48,14 @@
       modules = [
         ./hosts/nixos/default.nix
         inputs.maccel.nixosModules.default
+        # the keyboard layout of the login screen and the consoles: the Dotfiles' one
+        # KeyboardLayout setting (hypr/modules/variables.lua), the same as Hyprland's
+        inputs.omniformis.nixosModules.keyboard
+        # screenpilot: the screen-aware assistant (~/Dotfiles/screenpilot/README.md); on by itself
+        # once the Dotfiles have it (the screenpilot-dev branch merged), until then nothing changes
+        (inputs.omniformis.nixosModules.screenpilot or { })
+        (if inputs.omniformis.nixosModules ? screenpilot
+         then { services.screenpilot = { enable = true; user = "boing"; }; } else { })
         inputs.home-manager.nixosModules.home-manager
         {
           nixpkgs.overlays = [

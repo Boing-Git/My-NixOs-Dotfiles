@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   boot.loader.systemd-boot.enable = true;
@@ -11,6 +11,8 @@
     "nvidia.NVreg_EnableGpuFirmware=0"
     "split_lock_detect=off"
     "pcie_aspm=off"
+    "quiet"
+    "splash"
   ];
   boot.extraModprobeConfig = ''
     options rtw88_core disable_aspm=y disable_lps_deep=y
@@ -35,6 +37,20 @@
     "net.core.netdev_budget" = 600;
     "net.core.netdev_budget_usecs" = 8000;
   };
+
+  boot.plymouth = {
+  enable = true;
+  theme = "dial-e";
+  themePackages = [
+    (pkgs.runCommand "plymouth-dial-e" { } ''
+      mkdir -p $out/share/plymouth/themes/dial-e
+      cp ${inputs.omniformis}/plymouth/dial-e/{dial-e.plymouth,dial-e.script,frame-*.png} $out/share/plymouth/themes/dial-e/
+      substituteInPlace $out/share/plymouth/themes/dial-e/dial-e.plymouth --replace-fail "@out@" "$out"
+      '')
+    ];
+  };
+  # a quiet boot, and Plymouth handing over smoothly to SDDM
+  boot.consoleLogLevel = 3;
 
   # Limit tmpfs sizes to free up perceived RAM
   boot.devShmSize = "4G";

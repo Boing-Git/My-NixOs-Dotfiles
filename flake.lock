@@ -253,11 +253,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1794386569,
-        "narHash": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "github"
       },
       "original": {
@@ -288,8 +288,8 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1794614657,
-        "narHash": "sha256-5Bsd7Qt+SoIhr2WD5mqmOWPRQHEp3eUK1fxs762G0LU=",
+        "lastModified": 1795604988,
+        "narHash": "sha256-WATGTHBllFSJO2zKBcsaE3HQkIbtfl4e1pdzehINwbc=",
         "path": "/home/boing/Dotfiles",
         "type": "path"
       },
