@@ -121,6 +121,15 @@
         
         "workbench.editor.editorActionsLocation" = "hidden";
 
+        # Qt extension: silence popups and the welcome page
+        "qt-core.showWelcomePageOnActivation" = false;
+        "qt-core.doNotAskForDefaultQtInstallationRoot" = true;
+        "qt-core.doNotAskForVCPKG" = true;
+        "qt-qml.doNotAskForQmllsDownload" = true;
+
+        # Fix "Cannot start QML language server. not found"
+        "qt-qml.qmlls.customExePath" = "${pkgs.qt6.qtdeclarative}/bin/qmlls";
+
         # Disabled since standard Rubik does not feature programming ligatures
         "editor.fontLigatures" = false;
 
