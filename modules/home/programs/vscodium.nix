@@ -130,6 +130,11 @@
         # Fix "Cannot start QML language server. not found"
         "qt-qml.qmlls.customExePath" = "${pkgs.qt6.qtdeclarative}/bin/qmlls";
 
+        "workbench.editorAssociations" = {
+          "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc" = "default";
+          "*.qrc" = "qt-core.qrcEditor";
+        };
+
         # Disabled since standard Rubik does not feature programming ligatures
         "editor.fontLigatures" = false;
 
