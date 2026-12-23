@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./nixos-app.nix   # the NixOS app's settings
     ./hardware-configuration.nix
     ../../modules/system/core/boot.nix
     ../../modules/system/core/networking.nix
