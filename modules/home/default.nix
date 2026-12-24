@@ -31,8 +31,8 @@ in
 
   xdg.desktopEntries.antigravity-scaled = {
     name = "Google Antigravity (Scaled)";
-    exec = "antigravity --force-device-scale-factor=2 %U";
-    icon = "antigravity";
+    exec = "antigravity-ide --force-device-scale-factor=2 %U";
+    icon = "antigravity-ide";
     categories = [
       "Development"
       "IDE"
@@ -67,6 +67,7 @@ in
   '';
 
   home.pointerCursor = {
+    enable = true;
     name = "GoogleDot-Black";
     package = pkgs.google-cursor;
     size = 24;

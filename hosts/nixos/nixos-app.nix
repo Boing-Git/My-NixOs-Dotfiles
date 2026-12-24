@@ -6,4 +6,7 @@
   nix.gc.automatic = lib.mkOverride 90 (true);
   services.locate.enable = lib.mkOverride 90 (true);
   services.fwupd.enable = lib.mkOverride 90 (true);
+  boot.loader.systemd-boot.configurationLimit = lib.mkOverride 90 (10);
+  programs.appimage.binfmt = lib.mkOverride 90 (true);
+  programs.appimage.enable = lib.mkOverride 90 (true);
 }

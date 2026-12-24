@@ -25,7 +25,16 @@
         ravenothere.rose-pine-symbols
         theqtcompany.qt-qml # This handles QML language features
         delgan.qml-format
-        sumneko.lua
+        # 4.0.1: the overlay's remove-chmod.patch no longer applies (upstream now chmods only when the
+        # mode is wrong, and store files are already r-x), and 4.x starts server/bin/luals first, its own
+        # prebuilt binary: point that at nixpkgs' server too, as the overlay does for lua-language-server.
+        # shortcut: drop this override once nix-vscode-extensions updates its sumneko.lua fix.
+        (sumneko.lua.overrideAttrs (old: {
+          patches = [ ];
+          postInstall = (old.postInstall or "") + ''
+            ln -sf ${pkgs.lua-language-server}/bin/lua-language-server $out/$installPrefix/server/bin/luals
+          '';
+        }))
         naumovs.color-highlight
         anthropic.claude-code
       ];
@@ -76,6 +85,10 @@
       ];
 
       userSettings = {
+        # Home Manager installs the extensions: VSCodium's own updates left an older Claude Code
+        # registered over Home Manager's newer one.
+        "extensions.autoUpdate" = false;
+        "extensions.autoCheckUpdates" = false;
         # Matugen's live Material You palette, layered on top of the Rosé Pine base theme below.
         # We don't use the "Matugen" theme extension itself (haikalllp.matugen-theme, removed
         # above): it works by having an external tool overwrite a JSON file inside its own
