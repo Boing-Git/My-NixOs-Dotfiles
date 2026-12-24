@@ -56,6 +56,9 @@
         (inputs.omniformis.nixosModules.screenpilot or { })
         (if inputs.omniformis.nixosModules ? screenpilot
          then { services.screenpilot = { enable = true; user = "boing"; }; } else { })
+        # Magnitude: the local AI for models bigger than the graphics card (~/Dotfiles/docs/assistant.md)
+        inputs.omniformis.nixosModules.magnitude
+        { services.dotfiles-magnitude.enable = true; }
         inputs.home-manager.nixosModules.home-manager
         {
           nixpkgs.overlays = [

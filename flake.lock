@@ -36,6 +36,27 @@
         "type": "github"
       }
     },
+    "free-hand": {
+      "inputs": {
+        "nixpkgs": [
+          "omniformis",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798074421,
+        "narHash": "sha256-l6PGhqmITdpEsLd4YdDLJvUqduFO3g7uUpT3C/yQxBc=",
+        "owner": "Boing-Git",
+        "repo": "free-hand",
+        "rev": "fc78bfcf2cc32a46ec0597ab618f1550efef767e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Boing-Git",
+        "repo": "free-hand",
+        "type": "github"
+      }
+    },
     "hexecute": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -285,11 +306,12 @@
     },
     "omniformis": {
       "inputs": {
+        "free-hand": "free-hand",
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1798043735,
-        "narHash": "sha256-/rO9+EtnJtEsUzB6eb3pTE3Serr5VVkbUJiAgW2WLIk=",
+        "lastModified": 1798122598,
+        "narHash": "sha256-UB2oUbHDbELrEox8zcMOYXBwt53l2iSB0D5zyD6kkNI=",
         "path": "/home/boing/Dotfiles",
         "type": "path"
       },
