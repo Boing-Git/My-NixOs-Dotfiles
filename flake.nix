@@ -36,6 +36,7 @@
     loaf.url = "github:m-uvex/loaf-fm";
   
     omniformis.url = "path:/home/boing/Dotfiles";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = inputs: {
