@@ -52,14 +52,23 @@
         # the keyboard layout of the login screen and the consoles: the Dotfiles' one
         # KeyboardLayout setting (hypr/modules/variables.lua), the same as Hyprland's
         inputs.omniformis.nixosModules.keyboard
-        # screenpilot: the screen-aware assistant (~/Dotfiles/screenpilot/README.md); on by itself
-        # once the Dotfiles have it (the screenpilot-dev branch merged), until then nothing changes
-        (inputs.omniformis.nixosModules.screenpilot or { })
-        (if inputs.omniformis.nixosModules ? screenpilot
-         then { services.screenpilot = { enable = true; user = "boing"; }; } else { })
+        # Free Hand, the screen AI (~/Dotfiles/docs/screen-ai.md)
+        inputs.omniformis.nixosModules.freehand
+        { services.freehand = { enable = true; user = "boing"; }; }
         # Magnitude: the local AI for models bigger than the graphics card (~/Dotfiles/docs/assistant.md)
         inputs.omniformis.nixosModules.magnitude
-        { services.dotfiles-magnitude.enable = true; }
+        {
+          services.dotfiles-magnitude = {
+            enable = true;
+            modelsDir = "/run/media/boing/Games/magnitude-models";
+          };
+          # the Games drive (USB SSD), mounted at boot where the file manager put it; fine without it
+          fileSystems."/run/media/boing/Games" = {
+            device = "/dev/disk/by-uuid/4abb8506-c5f7-4f9f-a605-5aa0cab4e85a";
+            fsType = "ext4";
+            options = [ "nofail" "nosuid" "nodev" "x-systemd.device-timeout=10s" ];
+          };
+        }
         inputs.home-manager.nixosModules.home-manager
         {
           nixpkgs.overlays = [
