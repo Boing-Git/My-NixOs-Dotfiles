@@ -76,6 +76,7 @@ in
   };
 
   home.packages = with pkgs; [
+    claude-code
     fastfetch
     pavucontrol
     vscodium
