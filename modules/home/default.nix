@@ -119,6 +119,7 @@ in
     enable = true;
     enableBashIntegration = true; # see note on other shells below
     nix-direnv.enable = true;
+    config.global.hide_env_diff = true; # no wall of +VAR names on cd
   };
 
   programs.bash.enable = true;
