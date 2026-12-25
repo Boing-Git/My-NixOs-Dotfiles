@@ -77,7 +77,7 @@ in
     vlc
     obs-studio
     losslesscut
-    handbrake
+    # handbrake  # off 2026-12-25: its ffmpeg patch fails in nixpkgs cdaea04; put back once it builds
     wget
     qemu_full
     libvirt
