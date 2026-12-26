@@ -1,6 +1,7 @@
 { config, pkgs, lib, inputs, ... }:
 let
   hyprglass = pkgs.callPackage ./hyp333rglass.nix { };
+  claude-desktop = pkgs.callPackage ./claude-desktop.nix { };
 in
 {
   home.username = "boing";
@@ -77,6 +78,7 @@ in
 
   home.packages = with pkgs; [
     claude-code
+    claude-desktop
     fastfetch
     pavucontrol
     vscodium
