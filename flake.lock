@@ -326,8 +326,8 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1798262828,
-        "narHash": "sha256-mIVZkrdv76IsvOND53JJZsju5hAMO4vE2gc1cWSES5E=",
+        "lastModified": 1798263117,
+        "narHash": "sha256-iQXd2sGFeOCdAwRwAdoYo2BM5Zav76ZVc4KnRbSDQdQ=",
         "path": "/home/boing/Dotfiles",
         "type": "path"
       },
